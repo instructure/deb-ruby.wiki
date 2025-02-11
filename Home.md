@@ -2,14 +2,33 @@
 
 To manage the ruby debian package build, you must be working on an Ubuntu system or in an Ubuntu VM (https://multipass.run/  is a nice option for relatively lightweight VMs)
 
-* Checkout https://github.com/instructure/deb-ruby into the VM
+* Checkout https://github.com/instructure/deb-ruby into the VM or use Docker
 
 * Install `git-buildpackage` from apt
 
-# New Major Version
+# New Major Version - These were the steps followed for Ruby 3.3 -> 3.4
 
-> [!WARNING] 
-> TODO the next time ruby releases a major version (Basically the same as below, but with debian/newruby instead of gbp import-orig and more troubleshooting fun)
+docker run -it --rm -v ~/.ssh:/root/.ssh:ro -v ~/code/deb-ruby:/root/deb-ruby ubuntu:22.04 bash
+apt update && apt install -y git-buildpackage rename nano
+cd
+git clone git@github.com:instructure/deb-ruby.git
+cd deb-ruby
+git config --global user.email "username@instructure.com" # replace it with your actual username
+git config --global user.name "username" # replace it with your actual username
+export DEBEMAIL="username@instructure.com" # replace it with your actual username
+git switch --orphan upstream
+git commit --allow-empty -m "Initial empty upstream branch"
+git checkout master-3.3
+git checkout -b master-3.4
+./debian/newruby 3.4
+# This will fail because of the error "error: unable to sign the tag" - but that's fine
+nano debian/ruby3.4.postinst
+# change 3.3 to 3.4
+git add .
+git commit -m "update debian/ruby3.4.postinst"
+# next run the minor version upgrade steps which includes --no-sign-tags
+gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-3.4
+# etc...
 
 # New Minor Version
 
@@ -31,9 +50,22 @@ To manage the ruby debian package build, you must be working on an Ubuntu system
 
     b. You may see issues with `debian/librubyX.Y.symbols`; just apply the diff from the error to that file and the push up a new change
 
-    c. Before pushing, always run `gbp dch --debian-branch=master-X.Y --git-author -D focal --dch-opt='--vendor=ppa'` to generate a new changelog entry
+    c. Before pushing, always run `gbp dch --debian-branch=master-X.Y --git-author -D focal --dch-opt='--vendor=ppa'` to generate a new changelog entry. If the GH action hasn't uploaded yet, you can just bump the timestamp without incrementing the ppa version.
+
+    d. Referring to the original debian source can be helpful: https://salsa.debian.org/ruby-team/ruby/-/tree/master/debian?ref_type=heads
+
+    e. Refreshing patches can be done with quilt: https://wiki.debian.org/UsingQuilt
+
+    f. If you see non-timing related test failures, check if anything needs to be excluded due to pre-existing reasons https://github.com/instructure/deb-ruby/tree/master-3.4/debian/tests/excludes
 
 8. Once the build is passing and published, create a docker container, add the PPA, and install the new version of ruby to make sure all is sane (more important for new major revisions, but doesn’t hurt for minor ones)
+    docker run -it --rm ubuntu:22.04 bash
+    apt update && apt install software-properties-common
+    add-apt-repository ppa:instructure/ruby-testing
+    apt update && apt install ruby3.4
+    a. irb; RUBY_VERSION
+    b. ruby --enable-yjit -v
+    c. rubyX.Y --enable-yjit -v
 
 9. Go to this page https://launchpad.net/~instructure/+archive/ubuntu/ruby-testing/+copy-packages, select the new package, select “ruby” as the “Destination PPA”, leave “rebuild the copied sources” selected, and select “Copy Packages”
 
