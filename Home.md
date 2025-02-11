@@ -59,10 +59,12 @@ gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-3.4
     f. If you see non-timing related test failures, check if anything needs to be excluded due to pre-existing reasons https://github.com/instructure/deb-ruby/tree/master-3.4/debian/tests/excludes
 
 8. Once the build is passing and published, create a docker container, add the PPA, and install the new version of ruby to make sure all is sane (more important for new major revisions, but doesn’t hurt for minor ones)
+```
     docker run -it --rm ubuntu:22.04 bash
     apt update && apt install software-properties-common
     add-apt-repository ppa:instructure/ruby-testing
     apt update && apt install ruby3.4
+```
     a. irb; RUBY_VERSION
     b. ruby --enable-yjit -v
     c. rubyX.Y --enable-yjit -v
