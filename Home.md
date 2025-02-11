@@ -7,7 +7,7 @@ To manage the ruby debian package build, you must be working on an Ubuntu system
 * Install `git-buildpackage` from apt
 
 # New Major Version - These were the steps followed for Ruby 3.3 -> 3.4
-
+```
 docker run -it --rm -v ~/.ssh:/root/.ssh:ro -v ~/code/deb-ruby:/root/deb-ruby ubuntu:22.04 bash
 apt update && apt install -y git-buildpackage rename nano
 cd
@@ -29,7 +29,7 @@ git commit -m "update debian/ruby3.4.postinst"
 # next run the minor version upgrade steps which includes --no-sign-tags
 gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-3.4
 # etc...
-
+```
 # New Minor Version
 
 1. Checkout the `master-X.Y` branch
