@@ -62,7 +62,8 @@ git push origin
 
 5. Push to github, and watch the github action that is triggered on push
 
-6. Watch the builds here: https://launchpad.net/~instructure/+archive/ubuntu/ruby-testing/+packages 
+6. Watch the builds here: https://launchpad.net/~instructure/+archive/ubuntu/ruby-testing/+packages
+    a. A hard refresh of the page may be needed to actually see the package building.
 
 7. As needed, address any build issues
     
