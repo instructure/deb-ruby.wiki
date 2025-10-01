@@ -8,7 +8,7 @@ To manage the ruby debian package build, you must be working on an Ubuntu system
 
 # New Major Version - These were the steps followed for Ruby 3.3 -> 3.4
 ```
-docker run -it --rm -v ~/.ssh:/root/.ssh:ro -v ~/code/deb-ruby:/root/deb-ruby ubuntu:22.04 bash
+docker run -it --rm -v ~/.ssh:/root/.ssh:ro ubuntu:22.04 bash
 apt update && apt install -y git-buildpackage rename nano
 cd
 git clone git@github.com:instructure/deb-ruby.git
@@ -31,6 +31,26 @@ gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-3.4
 # etc...
 ```
 # New Minor Version
+
+```
+# Actual steps followed for Ruby 3.1.7
+docker run -it --rm -v ~/.ssh:/root/.ssh:ro ubuntu:22.04 bash
+apt update && apt install -y git-buildpackage rename nano
+cd
+git clone git@github.com:instructure/deb-ruby.git
+cd deb-ruby
+git config --global user.email "username@instructure.com" # replace it with your actual username
+git config --global user.name "username" # replace it with your actual username
+export DEBEMAIL="username@instructure.com" # replace it with your actual username
+git switch --orphan upstream
+git commit --allow-empty -m "Initial empty upstream branch"
+git checkout master-3.1
+gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-3.1
+git checkout origin/master-3.1 .github
+gbp dch --debian-branch=master-3.1 --git-author -D focal --dch-opt='--vendor=ppa'
+git commit -m "add .github directory"
+git push origin
+```
 
 1. Checkout the `master-X.Y` branch
 
