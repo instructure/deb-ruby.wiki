@@ -48,6 +48,8 @@ git checkout master-3.1
 gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-3.1
 git checkout origin/master-3.1 .github
 gbp dch --debian-branch=master-3.1 --git-author -D focal --dch-opt='--vendor=ppa'
+nano debian/changelog # edit to prepend "ppa" label
+git add debian/changelog
 git commit -m "add .github directory"
 git push origin
 ```
