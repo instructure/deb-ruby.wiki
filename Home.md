@@ -56,11 +56,11 @@ git push origin
 
 1. Checkout the `master-X.Y` branch
 
-2. Run `gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-X.Y`, which will put the latest version of ruby on the tip of the branch
+2. Run `gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=$(git branch --show-current)`, which will put the latest version of ruby on the tip of the branch
 
-3. Checkout the `.github` directory from the previous version on the branch, and commit it (Sadly there doesn’t seem to be a way to teach `gbp` to keep that directory)
+3. Checkout the `.github` directory from the previous version on the branch, and commit it (Sadly there doesn’t seem to be a way to teach `gbp` to keep that directory) `git checkout origin/$(git branch --show-current) .github && git commit -m "Restore .github"`
 
-4. Run `gbp dch --debian-branch=master-X.Y --git-author -D focal --dch-opt='--vendor=ppa'` to generate a changelog entry, and edit the version number to be of the form `-Nppa1` instead of `-N
+4. Run `gbp dch --debian-branch=$(git branch --show-current) --git-author -D focal --dch-opt='--vendor=ppa'` to generate a changelog entry, and edit the version number to be of the form `-Nppa1` instead of `-N
 
 5. Push to github, and watch the github action that is triggered on push
 
