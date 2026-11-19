@@ -14,7 +14,7 @@ cd
 git clone git@github.com:instructure/deb-ruby.git
 cd deb-ruby
 git config --global user.email "username@instructure.com" # replace it with your actual username
-git config --global user.name "username" # replace it with your actual username
+git config --global user.name "My Name" # replace it with your actual name
 export DEBEMAIL="username@instructure.com" # replace it with your actual username
 git switch --orphan upstream
 git commit --allow-empty -m "Initial empty upstream branch"
@@ -39,7 +39,7 @@ cd
 git clone git@github.com:instructure/deb-ruby.git
 cd deb-ruby
 git config --global user.email "username@instructure.com" # replace it with your actual username
-git config --global user.name "username" # replace it with your actual username
+git config --global user.name "My Name" # replace it with your actual name
 export DEBEMAIL="username@instructure.com" # replace it with your actual username
 
 git checkout master-X.Y
