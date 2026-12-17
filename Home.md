@@ -32,6 +32,8 @@ gbp import-orig --pristine-tar --uscan --no-sign-tags --debian-branch=master-3.4
 ```
 # New Minor Version
 
+## Fully automated scripted version (fill in the place holders first):
+
 ```
 docker run -it --rm -v ~/.ssh:/root/.ssh:ro ubuntu:26.04 bash
 apt update && apt install -y git-buildpackage rename nano
@@ -53,6 +55,8 @@ git add debian/changelog
 git commit -m "Bump changelog for $(sed -nr '1s/.*\((.*)-ppa1\).*/\1/p' debian/changelog)"
 git push origin
 ```
+
+## Legacy manual direcitons:
 
 1. Checkout the `master-X.Y` branch
 
